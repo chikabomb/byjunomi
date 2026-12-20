@@ -164,6 +164,7 @@ main{max-width:1100px;margin:0 auto;padding:56px 16px 140px}
 .tag .wm{font-size:28px;margin-bottom:6px}
 .tag ul{margin:0;padding:0;list-style:none;font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--rose);font-size:21px;line-height:1.25}
 .tag li{margin:0 0 6px}
+.tag li.empty{font-size:15px;color:var(--muted)}
 .tag li b{display:block;font-family:Jost,sans-serif;font-style:normal;font-weight:400;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mauve);line-height:1.3}
 .pnote{margin:8px 4px 0;text-align:center;font-size:12.5px;color:var(--muted);font-style:italic}
 .tag hr{border:0;border-top:1px solid var(--gold);width:40px;margin:12px auto 8px}
@@ -560,7 +561,7 @@ function drawVase(){
   $('vase').innerHTML = scene(state.fmt, ids);
   $('empty').hidden = n > 0;
   const tags = picks().map(({f}) => `<li><b>${esc(f.name)}</b>${esc(f.meaning)}</li>`).join('');
-  $('tag').innerHTML = `<div class="wm">Junomi</div>${tags ? `<ul>${tags}</ul>` : '<ul><li>Pick a flower to see its meaning</li></ul>'}<hr><small>handmade with love</small>`;
+  $('tag').innerHTML = `<div class="wm">Junomi</div>${tags ? `<ul>${tags}</ul>` : '<ul><li class="empty">Pick a flower to see its meaning</li></ul>'}<hr><small>handmade with love</small>`;
 }
 /* ---------- the order: saved gifts plus the one being made ---------- */
 const giftNow = () => ({fmt: state.fmt, qty: {...state.qty}, who: $('who').value.trim(), extra: $('extra').value.trim()});
