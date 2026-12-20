@@ -560,7 +560,7 @@ function drawVase(){
   $('vase').innerHTML = scene(state.fmt, ids);
   $('empty').hidden = n > 0;
   const tags = picks().map(({f}) => `<li><b>${esc(f.name)}</b>${esc(f.meaning)}</li>`).join('');
-  $('tag').innerHTML = `<div class="wm">Junomi</div>${tags ? `<ul>${tags}</ul>` : '<ul><li>Pick a flower to see its words</li></ul>'}<hr><small>handmade with love</small>`;
+  $('tag').innerHTML = `<div class="wm">Junomi</div>${tags ? `<ul>${tags}</ul>` : '<ul><li>Pick a flower to see its meaning</li></ul>'}<hr><small>handmade with love</small>`;
 }
 /* ---------- the order: saved gifts plus the one being made ---------- */
 const giftNow = () => ({fmt: state.fmt, qty: {...state.qty}, who: $('who').value.trim(), extra: $('extra').value.trim()});
