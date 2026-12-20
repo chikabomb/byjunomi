@@ -7,7 +7,7 @@
 <meta name="claude:search" content="An elegant boutique page for Junomi handmade glass bead flowers, where each flower carries a two-word meaning. Visitors browse slowly drifting arched photos of the flowers, tap one to read its meaning, then compose gifts: pick flowers, choose a vase keychain, vase magnet or bouquet with prices, add several gifts with delivery worked out, and send the order through Instagram DMs. Pink and white following the Junomi brand guidelines, with the circular logo, rose-gold hairlines, Pinyon Script wordmark and Cormorant serif type, like a luxury florist or atelier site, with a soft music-box tune.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;
 --bg:#FFF8FA;--card:#ffffff;--ink:#3A2E33;--title:#2B1B24;--rose:#A8325E;--gold:#D2906C;--ring:#AE6C78;--mauve:#965A60;
@@ -216,7 +216,7 @@ footer a{color:var(--rose)}
 .dims{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:#7A3F4A}
 .dims .halo{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;opacity:.8}
 .dims .ln{fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round}
-.dims text{font-family:Caveat,cursive;font-weight:600;font-size:46px;fill:currentColor;stroke:#fff;stroke-width:9;stroke-linejoin:round;paint-order:stroke}
+.dims text{font-family:Kalam,cursive;font-weight:700;font-size:40px;fill:currentColor;stroke:#fff;stroke-width:9;stroke-linejoin:round;paint-order:stroke}
 </style>
 </head>
 <body>
@@ -348,8 +348,8 @@ const FLOWERS = [
   {id:'butterfly', one:true, name:'Butterfly', meaning:'Transformation & Freedom', line:'For someone embracing change and becoming who they aspire to be', group:'charm', shape:'butterfly', c1:'#b7bcc6', c2:'#f4f5f8'}
 ];
 const DIMS = {
-  'vase-a': [['M183 366 Q228 374 273 365','1 cm',228,408,'middle'],['M292 246 Q299 298 292 350','1.8 cm',306,310,'start']],
-  'vase-b': [['M156 368 Q210 375 264 366','2 cm',148,382,'end'],['M280 250 Q288 328 280 404','2.8 cm',294,338,'start']],
+  'vase-a': [['M183 366 Q228 374 273 365','1 cm',228,408,'middle'],['M292 246 Q299 298 292 350','1.8 cm',300,310,'start']],
+  'vase-b': [['M156 368 Q210 375 264 366','2 cm',144,382,'end'],['M280 250 Q288 328 280 404','2.8 cm',290,338,'start']],
   'bouquet': [['M138 40 Q126 228 138 410','7 cm',118,238,'end']]
 };
 const dimSvg = id => DIMS[id] ? `<svg class="dims" viewBox="0 0 420 420" aria-hidden="true"><defs><marker id="ah-${id}" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M1 1 L7 4 L1 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>${DIMS[id].map(([d,t,x,y,a]) => `<path d="${d}" class="halo"/><path d="${d}" class="ln" marker-start="url(#ah-${id})" marker-end="url(#ah-${id})"/><text x="${x}" y="${y}" text-anchor="${a}">${t}</text>`).join('')}</svg>` : '';
